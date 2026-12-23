@@ -139,12 +139,16 @@ def main():
         print("Committed local changes")
     else:
         print("Working tree clean")
-    git(["tag", "-f", TAG])
     git(["remote", "add", "origin", gh_url + ".git"], check=False)
     git(["remote", "set-url", "origin", gh_url + ".git"])
     git(["push", "-u", "origin", "main"], token=gh_token)
-    git(["push", "origin", TAG], token=gh_token)
-    print("Pushed main and tag", TAG)
+    remote_tag = git(["ls-remote", "--tags", "origin", "refs/tags/" + TAG], token=gh_token, check=False)
+    if remote_tag:
+        print("Tag", TAG, "already exists on remote; keeping it unchanged")
+    else:
+        git(["tag", TAG])
+        git(["push", "origin", TAG], token=gh_token)
+        print("Pushed main and tag", TAG)
 
     if not zen_token:
         print("\n=== NEXT STEP (Zenodo GitHub Integration) ===")

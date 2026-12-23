@@ -13,7 +13,7 @@
 
 2. **Zenodo Personal Access Token**
    - https://zenodo.org/account/settings/applications/tokens/new
-   - scope 勾 `deposit:write`（不需要 `deposit:read` 以外的额外权限）
+   - scopes 必须勾 **`deposit:write` + `deposit:actions`**（前者建 deposition/上传，后者 publish；只勾 `deposit:write` 会在 publish 时 403）
 
 3. **不要贴进聊天窗口**。在仓库根目录打开 PowerShell，执行下面三行（把两个占位换成刚复制的 token 字符串）；文件会写到与 `MAIT_detectability_repo/` 同级的工作区根目录，不会被 git 跟踪：
    ```powershell

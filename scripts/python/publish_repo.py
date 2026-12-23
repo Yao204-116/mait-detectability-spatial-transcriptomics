@@ -6,6 +6,7 @@ Env vars (never written to disk, never printed):
                    or fine-grained PAT with 'Contents: Read/Write' + 'Metadata: Read'
                    and repository creation permission
     ZENODO_TOKEN   optional; Zenodo personal access token with 'deposit:write'
+                   AND 'deposit:actions' (the latter is required to publish)
                    (if omitted, use Zenodo's GitHub integration web authorization)
 
 Usage:

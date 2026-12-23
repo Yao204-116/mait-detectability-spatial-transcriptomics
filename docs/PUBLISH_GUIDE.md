@@ -1,0 +1,54 @@
+# GitHub + Zenodo 发布操作手册（仓库已就绪，待授权凭证）
+
+本地已完成：`git init`、70 文件提交、SHA256 `MANIFEST.tsv` 全匹配、LF 行尾统一、`.gitattributes`、`.gitignore`、`.zenodo.json`、`CITATION.cff`、tag `v1.0.0`、全部路径脱敏、Python/R 语法校验通过。
+**唯一缺的是账号凭证**（本机无 `gh`、无 SSH key、无 token）。
+
+## 方案 A：全自动推 GitHub + 生成 Zenodo DOI（推荐，需两个 token）
+
+1. **GitHub Personal Access Token**
+   - https://github.com/settings/personal-access-tokens/new （Fine-grained）或 classic PAT
+   - 权限最小集：允许创建 public repository；`Contents: Read and Write`、`Metadata: Read`
+   - Classic PAT 勾 `repo` 即可
+
+2. **Zenodo Personal Access Token**
+   - https://zenodo.org/account/settings/applications/tokens/new
+   - scope 勾 `deposit:write`（不需要 `deposit:read` 以外的额外权限）
+
+3. **不要贴进聊天窗口**，写到本地文件（工作区根，不在 git 仓库内）：
+   `C:/Users/14003/WorkBuddy/2026-12-22-19-05-06/.publish_tokens.env`
+   ```
+   GITHUB_TOKEN=ghp_xxxx
+   ZENODO_TOKEN=xxxx
+   ```
+   然后告诉助手"token 文件已写好"，由助手执行并运行完立即删除该文件。
+
+   或自己直接执行：
+   ```bash
+   export GITHUB_TOKEN="..."
+   export ZENODO_TOKEN="..."
+   bash scripts/shell/publish_github_zenodo.sh
+   ```
+
+脚本会自动：创建 GitHub 仓库 → push `main` 与 `v1.0.0` → 打包仓库 zip（排除 `.git`）→ 创建 Zenodo deposition、上传、写 metadata、publish → 拿真实 DOI → 运行 `fill_doi.py` 把 DOI 填进 `README.md`、`docs/Methods_draft.md`、`docs/TCR_anchored_论文框架与方法学.html`、`docs/投稿推荐与选刊策略.html`、生成 `docs/Data_Code_Availability.md` → 再次 commit & push。
+
+## 方案 B：只给 GitHub token，Zenodo 用网页授权（不需要 Zenodo token）
+
+1. 只写 `GITHUB_TOKEN=...` 到 `.publish_tokens.env`，助手推 GitHub + tag；
+2. 姚在浏览器登录 https://zenodo.org → https://zenodo.org/account/settings/github/ → **Authorize GitHub** → 启用 `mait-detectability-spatial-transcriptomics`；
+3. 推一个新 tag（如 `v1.0.1`）或在 GitHub 建 Release，Zenodo 自动归档并生成 DOI（几分钟内）；
+4. 把 DOI 发给助手，运行：
+   ```bash
+   python scripts/python/fill_doi.py 10.5281/zenodo.XXXXXXXX https://github.com/OWNER/REPO
+   ```
+
+## 校验与回滚
+
+- 先 dry-run 检查 token 与网络：`GITHUB_TOKEN=... python scripts/python/publish_repo.py --dry-run`
+- 发布后核验：`curl -s https://zenodo.org/api/records/<record_id> | python -c "import sys,json;print(json.load(sys.stdin)['doi'])"`
+- `fill_doi.py` 拒绝写入非 `10.5281/zenodo.<数字>` 的 DOI，绝不生成占位假 DOI。
+
+## 注意（对外公开前自查）
+
+- 仓库内**不含 GEO 原始数据**；`data_index/GEO_INPUTS.tsv` 列出复现所需文件。
+- 已完成路径脱敏：全仓库无 `C:/Users/14003/...` 或 WorkBuddy 会话路径。
+- README 第 7 节与框架 HTML 仍如实标注：Embase/WoS 商业库检索需学校账号补跑。

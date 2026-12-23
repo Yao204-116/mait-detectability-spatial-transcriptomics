@@ -1,0 +1,59 @@
+tissue,patient,n_tcell,n_mait,pct_mait
+PBMC,P16,617,31,5.02
+PBMC,P14,2539,66,2.6
+PBMC,P12,1689,17,1.01
+PBMC,P08,982,6,0.61
+PBMC,P09,1815,11,0.61
+PBMC,P13,2514,14,0.56
+PBMC,P10,1271,6,0.47
+PBMC,P15,1728,7,0.41
+PBMC,P17,1738,4,0.23
+lymph node,P16,429,10,2.33
+lymph node,P11,839,6,0.72
+lymph node,P13,1206,7,0.58
+lymph node,P12,2324,12,0.52
+lymph node,P14,785,3,0.38
+lymph node,P17,3718,11,0.3
+lymph node,P10,1037,3,0.29
+lymph node,P09,1425,3,0.21
+lymph node,P15,1271,0,0.0
+metastasis normal,P12,2957,1211,40.95
+metastasis normal,P08,963,373,38.73
+metastasis normal,P17,1450,536,36.97
+metastasis normal,P13,1121,261,23.28
+metastasis normal,P14,456,97,21.27
+metastasis normal,P11,814,170,20.88
+metastasis normal,P16,2653,506,19.07
+metastasis normal,P15,992,160,16.13
+metastasis normal,P10,1061,81,7.63
+metastasis normal (sub),P09,2453,308,12.56
+metastasis tumor,P12,2228,226,10.14
+metastasis tumor,P14,1683,132,7.84
+metastasis tumor,P08,715,45,6.29
+metastasis tumor,P13,2401,119,4.96
+metastasis tumor,P11,2273,74,3.26
+metastasis tumor,P16,1543,41,2.66
+metastasis tumor,P10,636,12,1.89
+metastasis tumor,P17,1739,28,1.61
+metastasis tumor,P15,937,15,1.6
+metastasis tumor (sub),P09,370,5,1.35
+primary normal,P16,938,29,3.09
+primary normal,P13,284,6,2.11
+primary normal,P17,924,17,1.84
+primary normal,P12,1636,21,1.28
+primary normal,P09,343,4,1.17
+primary normal,P14,1156,12,1.04
+primary normal,P08,324,2,0.62
+primary normal,P11,504,3,0.6
+primary normal,P10,218,1,0.46
+primary normal,P15,847,1,0.12
+primary tumor,P14,2712,188,6.93
+primary tumor,P11,258,13,5.04
+primary tumor,P09,200,8,4.0
+primary tumor,P17,1011,36,3.56
+primary tumor,P16,1372,45,3.28
+primary tumor,P13,3019,89,2.95
+primary tumor,P08,246,6,2.44
+primary tumor,P12,2005,22,1.1
+primary tumor,P10,1149,9,0.78
+primary tumor,P15,2129,12,0.56

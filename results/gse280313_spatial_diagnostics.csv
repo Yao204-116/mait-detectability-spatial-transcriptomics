@@ -1,0 +1,4 @@
+sample,spots,core_mean,core_p95,tcore_mean,tcore_p75,eff_mean,nk_mean,corr_core_tcore,corr_core_nk,frac_Tcore_in_top10pct_core,moranI_core,moranI_coreT,coreT_z_max
+P2CRC,4269,0.1447,0.2853,0.2054,0.2952,0.1721,0.1667,0.251,0.201,0.569,0.238,0.084,5.36
+P3NAT,3887,0.147,0.4689,0.0698,0.0527,0.0471,0.0719,0.036,0.128,0.154,0.131,0.13,5.74
+P5NAT,2638,0.254,0.5566,0.1426,0.2107,0.0535,0.0792,0.254,0.185,0.455,0.449,0.259,3.84

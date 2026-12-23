@@ -1,0 +1,7 @@
+platform,sample,metric,neighbour,moranI,perm_mean,perm_sd,p_greater,p_less,p_two_sided,n,B,q_bh
+Visium V2,P2CRC,core7_allspots,hex6,0.2377,-0.0004,0.009,0.001,1.0,0.002,4269,999,0.002
+Visium V2,P2CRC,coreT_z_top25pct,hex6,0.0838,-0.0001,0.009,0.001,1.0,0.002,4269,999,0.002
+Visium V2,P3NAT,core7_allspots,hex6,0.1309,-0.0004,0.0092,0.001,1.0,0.002,3887,999,0.002
+Visium V2,P3NAT,coreT_z_top25pct,hex6,0.1299,-0.0003,0.0093,0.001,1.0,0.002,3887,999,0.002
+Visium V2,P5NAT,core7_allspots,hex6,0.4494,-0.0007,0.0114,0.001,1.0,0.002,2638,999,0.002
+Visium V2,P5NAT,coreT_z_top25pct,hex6,0.2594,-0.0001,0.0119,0.001,1.0,0.002,2638,999,0.002

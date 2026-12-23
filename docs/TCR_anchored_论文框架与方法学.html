@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>TCR 锚定稀有 T 细胞空间检出限 · 论文框架与方法学</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",Arial,sans-serif;color:#1f2731;background:#f7f8fa;line-height:1.72;margin:0;padding:28px 34px;font-size:13.5px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:25px;margin:0 0 6px;color:#16283c;letter-spacing:.2px}
+h2{font-size:18px;margin:32px 0 12px;padding-bottom:7px;border-bottom:2px solid #24405c;color:#16283c}
+h3{font-size:15px;margin:22px 0 8px;color:#24405c}
+h4{font-size:13.5px;margin:16px 0 6px;color:#31485e}
+p{margin:7px 0}
+.meta{color:#5a6b7b;font-size:12.5px;margin-bottom:18px}
+.box{border-radius:8px;padding:13px 17px;margin:14px 0;border-left:5px solid}
+.green{background:#eef8f1;border-color:#2e8b57}
+.red{background:#fdf0ee;border-color:#c0392b}
+.blue{background:#edf4fb;border-color:#2b679c}
+.purple{background:#f4f0fb;border-color:#7356a8}
+.amber{background:#fdf6e7;border-color:#c98a1a}
+.gray{background:#f0f2f5;border-color:#78899b}
+.box b.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;color:#fff;margin-right:8px;vertical-align:1px}
+.green b.tag{background:#2e8b57}.red b.tag{background:#c0392b}.blue b.tag{background:#2b679c}
+.purple b.tag{background:#7356a8}.amber b.tag{background:#c98a1a}.gray b.tag{background:#78899b}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:12.5px;background:#fff}
+th{background:#24405c;color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+td{padding:7px 10px;border-bottom:1px solid #dde3ea;vertical-align:top}
+tr:nth-child(even) td{background:#fafbfc}
+code{font-family:Consolas,"Courier New",monospace;background:#e9edf2;padding:1px 5px;border-radius:3px;font-size:12px;color:#1b3b5c}
+.method{background:#fff;border:1px solid #d6dee7;border-radius:8px;padding:16px 20px;margin:14px 0}
+.method h3{margin-top:0;color:#1b3b5c}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.78;color:#202a33}
+.en p{margin:8px 0}
+.note{font-size:12.5px;color:#3b4a58}
+ul,ol{margin:6px 0 10px 22px;padding:0}
+li{margin:4px 0}
+.kbd{display:inline-block;background:#c0392b;color:#fff;font-size:11px;padding:1px 6px;border-radius:3px;margin-right:5px}
+.ok{display:inline-block;background:#2e8b57;color:#fff;font-size:11px;padding:1px 6px;border-radius:3px;margin-right:5px}
+.todo{display:inline-block;background:#c98a1a;color:#fff;font-size:11px;padding:1px 6px;border-radius:3px;margin-right:5px}
+.footer{margin-top:36px;padding-top:12px;border-top:1px solid #ccd4dd;color:#6b7a89;font-size:11.5px}
+.pagebreak{page-break-before:always}
+.small{font-size:12px;color:#5a6b7b}
+@media print{body{background:#fff;padding:0;font-size:11.5px}.box,.method{break-inside:avoid}table{break-inside:auto}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>TCR 锚定稀有 T 细胞亚群在 FFPE 空间转录组中的检出限与假阳性来源</h1>
+<p class="meta">论文框架 + Methods 英文初稿 ｜ 结直肠癌 MAIT-like 细胞为例 ｜ 2026-12-23 ｜ 目标：3–5 分 SCI（三/四区，纯计算）</p>
+
+<div class="box blue"><b class="tag">定位</b><b>一句话主张：</b>以 TCR 序列为 ground truth，定量一个约占 T 细胞 3% 的稀有亚群（MAIT-like）在 Visium V2 与 Visium HD 8 µm bin 上的假阳性构成、深度依赖与检出下限，并证明常用的 log CP10K + 相对阈值口径会制造方向相反的空间热点。不主张新生物学，主张可重复的质控判据。</div>
+
+<div class="box green"><b class="tag">已完成</b>四套公共数据全部复算完毕：GSE164522（TCR ground truth + 转录本簇对应）、GSE280312（独立 8 重复 signature AUC 0.840）、GSE280313 Visium V2（ZBTB16 背景主导）、GSE280315 Visium HD（8 µm bin 深度受控 NO-GO + 方向反转陷阱）。原始图与表见 <code>data/results/</code>。</div>
+
+<div class="box amber"><b class="tag">待补</b>① <b>PubMed + Europe PMC（含全文）+ OpenAlex 系统查重已完成：0 直接撞车、6 篇近邻需正面引用</b>，详见 <code>results/系统检索查重报告.html</code>（桌面 PDF 同名）；但 <b>Embase（Ovid）与 WoS Core Collection 商业库无机构订阅，未直连</b>，投稿前须用学校账号按 <code>results/Embase_WoS_补检操作包.txt</code> 补跑一次；② <b>可复现代码仓库已整理完毕</b>（<code>MAIT_detectability_repo/</code>，61 文件含 SHA256 清单与 README），尚需推至 GitHub 并生成 Zenodo DOI；③ <b>投稿推荐已完成</b>，首选 CSBJ，详见 <code>results/投稿推荐与选刊策略.html</code>。<b>统计三件套已补算完毕</b>（AUC bootstrap 95% CI、Moran's I 999 次置换检验、BH FDR，见第三节）；<b>反卷积救援实验（RCTD + UCASpatial 风格熵权 WNNLS + 已知比例合成阳性对照）已完成</b>，见第四节。凡属未执行项均标 <span class="todo">拟补</span>，不混作已完成结果。</div>
+
+<h2>一、论文框架</h2>
+
+<h3>1.1 拟题与目标刊</h3>
+<table>
+<tr><th style="width:18%">项目</th><th>内容</th></tr>
+<tr><td>主标题（英）</td><td><b>TCR-anchored assessment of rare T-cell subpopulation detectability in FFPE spatial transcriptomics: a cautionary case of MAIT-like cells in colorectal cancer</b></td></tr>
+<tr><td>备选（更短）</td><td><i>Detectability limits and false-positive sources for rare T-cell subsets in Visium V2 and Visium HD: a TCR-anchored evaluation in colorectal cancer</i></td></tr>
+<tr><td>中文题</td><td>以 TCR 为金标准的稀有 T 细胞亚群在 FFPE 空间转录组中的检出限与假阳性来源——以结直肠癌 MAIT-like 细胞为例</td></tr>
+<tr><td>稿件类型</td><td>Original Article（Methods / Computational Pathology 栏目），约 3,500–4,500 词</td></tr>
+<tr><td>目标刊</td><td><b>首选 <i>Computational and Structural Biotechnology Journal</i></b>（IF 4.8，中科院 2025 生物学 3 区，JCR Q2，APC $3,450）；冲高 <i>Bioinformatics</i> 主刊（IF 5.5，中科院 3 区，JCR Q1）；若单位看 JCR Q1 不卡中科院三区则 <i>BMC Bioinformatics</i>（IF 4.4，JCR Q1，中科院 2025 为 4 区）；保底 <i>Scientific Reports</i>（IF 4.9，综合 3 区）。<b>已剔除 JPI（无 IF/无分区）与 Diagnostics（2024 预警名单）</b>，详见 <code>results/投稿推荐与选刊策略.html</code>。<br><span class="small">口径：中科院文献情报中心自 2026 起停更分区表，统一按 2025 升级版（最终版）；投稿前复核本单位认定文件。</span></td></tr>
+<tr><td>核心卖点</td><td>TCR 做 ground truth + 两代 Visium 同一样本研究 + 深度匹配口径反转的实证警示 + 明确的检出下限量化</td></tr>
+</table>
+
+<h3>1.2 各节逻辑链与写作要点</h3>
+<table>
+<tr><th style="width:14%">章节</th><th style="width:46%">要写什么</th><th>为什么这么排</th></tr>
+<tr><td><b>Abstract</b></td><td>背景（稀有 T 亚群空间定位需求与平台灵敏度空白）→ 方法（TCR 锚定 + 4 数据集 + 深度受控比较）→ 结果（AUC 0.840；V2 ZBTB16 背景；HD 8 µm bin T-core 中位 2 UMI、SLC4A10 检出率 0%、core6 检出率癌旁反高、Moran's I 为负、两种深度口径方向相反）→ 结论（给出可操作检出判据）</td><td>三区刊编辑看摘要决定送审，数字必须前置、不模糊</td></tr>
+<tr><td><b>Introduction</b></td><td>① MAIT 在 CRC 中约占 T 细胞 2–5%，已有大量 scRNA/TCR 证据；② 空间转录组被广泛用于免疫生态位，但稀有亚群的空间主张缺乏以 TCR 为金标准的检出限评估；③ Visium V2（55 µm）与 HD（8 µm）的稀疏计数 + log 归一化可能产生背景主导和深度伪影；④ 本文用同一研究配套的 TCR 配对 + V2 + HD 数据，给出定量判据</td><td>把"我们没做出空间富集"转写成"领域缺少检出限标尺"，变被动为主动</td></tr>
+<tr><td><b>Results 1</b></td><td><b>TCR 定义 MAIT 并在细胞层面成立</b>：GSE164522 5,141 个 MAIT TCR 细胞（6.5%），4,113 个带典型 CDR3；原发瘤 3.04% vs 配对癌旁 1.34%；75.8% 落在 <code>hC14_CD8_MAIT-SLC4A10</code> 单簇；MN 27.23% 为肝脏富集需排除</td><td>先立 ground truth，后面所有"空间测不出"才有参照系</td></tr>
+<tr><td><b>Results 2</b></td><td><b>转录本 signature 有效但存在边界</b>：GSE280312 独立 8 重复，7 基因 core 区分 TCR⁺ MAIT 的 AUC 0.805–0.861（均值 0.840 ± 0.020），效应基因集同步更高</td><td>证明"Marker 本身没问题"，把锅明确归到空间平台而非 signature 设计</td></tr>
+<tr><td><b>Results 3</b></td><td><b>Visium V2 的假阳性来自 ZBTB16 背景</b>：P2CRC core 0.1447 低于 P5NAT 0.2540；ZBTB16 单项 0.53–1.33，其余 6 基因 0.03–0.14；T 细胞限制后 Moran's I 仅 0.084–0.259</td><td>定位第一个失效机制：单基因背景压过整个基因集</td></tr>
+<tr><td><b>Results 4</b></td><td><b>Visium HD 的灵敏度天花板与口径反转</b>：严格 T-bin 中位 T-core 仅 2 UMI，SLC4A10 检出 0%；core6≥1 检出率 P1CRC 12.47% vs P3NAT 25.42%（OR=0.418, p=0.0085）；八邻域 Moran's I −0.080 / −0.043；三种深度匹配口径给出相反方向</td><td>全文核心：把"假阳性"和"方法学陷阱"都量化</td></tr>
+<tr><td><b>Results 5</b> <span class="ok">已执行</span></td><td><b>反卷积救援失败且阳性对照证实算法本身有效</b>：合成 pseudo-spot 中 RCTD 对 3%/5%/10% MAIT 的估计为 3.16%/5.28%/9.73%（偏差 −0.3%~+0.3%）；真实 V2 上 RCTD 给 P2CRC 3.53% vs P3NAT 5.23%/P5NAT 4.89%，HD32 给 P1CRC 1.70% vs P3NAT 2.41%（癌旁反高）；UCASpatial 风格熵权 WNNLS 因参考缺上皮/间质而系统高估至 ~17%（三切片几乎恒定）</td><td>阳性对照把锅钉死在"真实空间背景与参考覆盖"而非算法无能；同时新增一条可发表的方法学警示</td></tr>
+<tr><td><b>Discussion</b></td><td>① 定量检出下限（T-core UMI 阈值、检出概率）；② 两代平台的失效机制不同（V2 背景主导 vs HD 采样稀疏）；③ 深度匹配实操建议（用 raw UMI 检出率 + 共同 UMI 窗口，避免 log CP10K 相对阈值）；④ 对 MAIT 及同类稀有亚群（γδ T、Tfh、Treg 亚群）空间研究的通用警示；⑤ 局限：单研究 2–3 张切片、P3NAT 严格 T-bin 仅 59 个、无配对患者、无 mIF 正交验证</td><td>把负面结果转成可被引用的方法学建议；局限主动写足，比被审稿人挑出来强</td></tr>
+</table>
+
+<h3>1.3 Figure 与 Table 设计（逐张对应现有结果文件）</h3>
+<table>
+<tr><th style="width:10%">编号</th><th style="width:44%">内容与面板</th><th>数据来源文件</th></tr>
+<tr><td><b>Fig. 1</b></td><td>研究设计与 TCR 锚定流程示意图：4 个数据集层级关系、ground truth 定义、signature 训练/验证、空间平台评估与深度受控判据</td><td>自制示意图（建议用 SVG/AI 绘制）</td></tr>
+<tr><td><b>Fig. 2</b></td><td>GSE164522：A 组织分布柱状图（TRAV1-2+TRAJ vs +DSNYQLI）；B 患者水平配对点图（PT vs PN）；C MAIT TCR⁺ 细胞在转录本注释中的归属（hC14 占 75.8%）</td><td><code>gse164522_mait_by_tissue.png</code>、<code>gse164522_mait_by_patient.csv</code>、<code>gse164522_mait_annotation.csv</code>、<code>gse164522_mait_subannotation.csv</code></td></tr>
+<tr><td><b>Fig. 3</b></td><td>GSE280312：A 8 重复 AUC 柱状图 + 均值线；B core / effector 基因集 MAIT vs other T 对比</td><td><code>gse280312_auc.png</code>、<code>gse280312_summary.csv</code>、<code>gse280312_signature_compare.csv</code></td></tr>
+<tr><td><b>Fig. 4</b></td><td>Visium V2：上排 3 切片 raw core 空间图（统一色标），下排 T 细胞富集 spot 内 z-score；附 core 基因均值堆叠条（突出 ZBTB16）</td><td><code>gse280313_spatial_composite.png</code>、<code>gse280313_spatial_diagnostics.csv</code>、<code>gse280313_core_gene_expression.csv</code></td></tr>
+<tr><td><b>Fig. 5</b></td><td>Visium HD：A 8 µm bin 严格 T-bin 的 core6 z 空间图（P1CRC vs P3NAT）；B 基因检出率对比（突出 SLC4A10 = 0%）；C 深度匹配三种口径的方向反转森林图/条形图</td><td><code>gse280315_hd_clean_spatial.png</code>、<code>gse280315_hd_clean_diagnostics.csv</code>、<code>gse280315_hd_depth_matched.csv</code>、<code>gse280315_hd_gene_detection.csv</code></td></tr>
+<tr><td><b>Fig. 6</b> <span class="ok">已生成</span></td><td>A 合成阳性对照（RCTD / UCASP 估计值 vs 真实 3/5/10% MAIT，附偏差）；B 真实组织 V2/HD 上两种算法的 MAIT 估计（肿瘤 vs 癌旁）</td><td><code>deconv_rescue_figure.png</code>、<code>deconv_posctrl_summary.csv</code>、<code>deconv_rescue_summary.csv</code></td></tr>
+<tr><td><b>Table 1</b></td><td>数据集与技术参数汇总（队列、平台、样本、bin/spot 数、中位 UMI、用途）</td><td>SOFT 元数据 + 诊断表</td></tr>
+<tr><td><b>Table 2</b></td><td>基因集定义（CORE7 / CORE6 / TCORE7 / EFF8 / EXCLUDE / NK / EPI）与 TCR 判定规则</td><td><code>analyze.py</code> 常量</td></tr>
+<tr><td><b>Table 3</b></td><td>V2 与 HD 空间诊断指标全表 + 深度匹配敏感性对照</td><td><code>gse280313_spatial_diagnostics.csv</code>、<code>gse280315_hd_clean_diagnostics.csv</code>、<code>gse280315_hd_depth_matched.csv</code></td></tr>
+</table>
+
+<h3>1.4 统计方案一览</h3>
+<table>
+<tr><th style="width:30%">分析</th><th>方法</th><th>已执行 / 拟补</th></tr>
+<tr><td>TCR⁺ MAIT 比例组织比较</td><td>细胞级百分比 + 患者水平中位数与范围（每组织 ≥50 productive TRA 细胞纳入）</td><td><span class="ok">已执行</span></td></tr>
+<tr><td>signature 判别力</td><td>ROC AUC（TCR⁺ MAIT vs 其他 productive T），Mann–Whitney U 单侧检验</td><td><span class="ok">已执行</span></td></tr>
+<tr><td>空间聚集度</td><td>Moran's I（V2 六邻域 hex 偏移；HD 八邻域方形格）＋ 32 µm meta-bin 敏感性</td><td><span class="ok">已执行</span></td></tr>
+<tr><td>HD 检出率组间比较</td><td>Fisher exact test（core6 ≥1 UMI 检出率，P1CRC vs P3NAT）</td><td><span class="ok">已执行</span></td></tr>
+<tr><td>深度匹配敏感性</td><td>共同 UMI 窗口（50–250）、二项抽稀（p = 0.16）、raw UMI 每基因检出率，三路互证</td><td><span class="ok">已执行</span></td></tr>
+<tr><td>AUC 95% CI</td><td>分层 bootstrap（B=2,000，seed=42），逐重复 + 跨重复均值</td><td><span class="ok">已执行</span>：均值 0.8397，CI95 [0.8260, 0.8523]</td></tr>
+<tr><td>Moran's I 显著性</td><td>999 次随机置换（双侧 + 单侧 p），hex6 / 八邻域</td><td><span class="ok">已执行</span>：V2 全项 p=0.002；HD 均不显著</td></tr>
+<tr><td>多重检验控制</td><td>Benjamini–Hochberg FDR（按分析族分层）与效应量（OR / AUC / 95% CI）并列报告</td><td><span class="ok">已执行</span>：8 重复 AUC q≤1.39e-11；HD 主分析仅 KLRB1 q=0.0029</td></tr>
+<tr><td>反卷积救援实验</td><td>RCTD（spacexr 2.2.1）与 UCASpatial 风格熵权 WNNLS 在 V2 与 HD32 上估计 MAIT 比例；合成阳性对照（3/5/10%，各 100 pseudo-spot，20,000 UMI/spot）验证算法检出能力</td><td><span class="ok">已执行</span>：RCTD 阳性对照偏差 −0.3%~+0.3%；真实组织 MAIT 癌旁反高，UCASP 系统高估 ~17%</td></tr>
+</table>
+
+<div class="pagebreak"></div>
+<h2>二、Methods 英文初稿（可直接粘贴入稿）</h2>
+<p class="small">以下为完整英文 Methods 正文，参数逐一对应已执行脚本。灰色标注段为中文推导与审稿防御说明，投稿时删除。</p>
+
+<div class="method">
+<h3>2.1 Study design and public datasets</h3>
+<div class="en">
+<p>This study presents a TCR-anchored evaluation of the detectability of a rare T-cell subset in FFPE spatial transcriptomics, using MAIT-like cells in colorectal cancer (CRC) as a model. No new human specimens were generated; all analyses were performed on publicly available, de-identified datasets from the Gene Expression Omnibus (GEO). Four complementary datasets from two independent study series were used (Table 1):</p>
+<ol>
+<li><b>GSE164522</b> — single-cell RNA sequencing (scRNA-seq) and paired single-cell TCR sequencing (scTCR-seq) of 101 CD45⁺ samples from patients with colorectal cancer liver metastasis (primary tumor [PT], paired primary normal [PN], metastasis tumor [MT], metastasis normal [MN], lymph node [LN], and PBMC). Processed contig tables (<code>GSE164522_vdj_final.csv.gz</code>) and cell-level metadata (<code>GSE164522_CRLM_metadata.csv.gz</code>) were used to establish the TCR-based ground truth and its correspondence to transcriptomic clusters.</li>
+<li><b>GSE280312</b> — eight independent replicates of human colon cancer dissociated tumor cells (DTCs) profiled with 5′ gene expression and paired TCR V(D)J sequencing (10x Genomics), providing an independent TCR-validated reference for transcriptomic signature performance.</li>
+<li><b>GSE280313</b> — Visium V2 (55-µm spots; FFPE CytAssist) from the same study, comprising three sections (P2CRC, P3NAT, P5NAT; 10,794 in-tissue spots in total).</li>
+<li><b>GSE280315</b> — Visium HD from the same study, comprising P1CRC and P3NAT. Only the 8-µm square bin matrices and their corresponding tissue-position parquet files were analysed (507,684 and 487,552 8-µm bins, respectively).</li>
+</ol>
+<p>Because GSE280312, GSE280313, and GSE280315 belong to the same SuperSeries (GSE280318), TCR-defined MAIT cells from GSE280312 served as the matched single-cell reference for the two spatial platforms, whereas GSE164522 provided an external, independently generated TCR ground truth. The study was designed as a methodological assessment of assay detectability rather than a test of a biological hypothesis about MAIT-cell spatial enrichment.</p>
+</div>
+<div class="box gray note"><b class="tag">推导 / 防御</b>把"同一研究配套"写成优势（TCR 与空间来自同一批样本，能衔接），同时明确 GSE164522 是独立外部验证；最后一句主动声明"不检验生物学富集假说"， preempt 审稿人"你这结论没有新生物学"的质疑，把评价坐标钉在方法学质控上。</div>
+</div>
+
+<div class="method">
+<h3>2.2 TCR-based ground-truth definition of MAIT cells</h3>
+<div class="en">
+<p>MAIT cells were defined at the TCR level rather than by surface-marker or transcriptomic thresholds alone. For GSE164522, productive alpha chains (<code>productive_a = TRUE</code>, <code>chain_a = TRA</code>) were selected from <code>GSE164522_vdj_final.csv.gz</code>. A cell was classified as TCR-defined MAIT if its V gene contained <code>TRAV1-2</code> and its J gene was one of <code>TRAJ33</code>, <code>TRAJ12</code>, or <code>TRAJ20</code>. A stricter canonical definition additionally required the CDR3α motif <code>DSNYQLI</code>, corresponding to the canonical 12-amino-acid MAIT α chain (CAxxDSNYQLIW). One productive TRA chain per cell was retained (first occurrence) to avoid double counting. Barcodes were truncated to their 16-nucleotide cell identifier (split at the first hyphen) before joining VDJ contigs to expression metadata, because GSE164522 uses sample-specific 3′ suffixes (<code>-28</code>, <code>-30</code>, <code>-51</code>) in the expression matrix versus <code>-1</code> in the contig table; this yielded a 98.0% barcode match rate.</p>
+<p>Tissue frequencies were computed as the number of TCR-defined MAIT cells divided by the number of cells with at least one productive TRA chain, both at the cell level and at the patient level (patients with ≥50 productive TRA⁺ cells per tissue were retained). The metastasis-normal (MN) compartment, which represents normal liver adjacent to colorectal liver metastasis, was reported separately and excluded from claims about CRC-specific enrichment because MAIT cells are physiologically abundant in the liver.</p>
+<p>For GSE280312, filtered productive contig annotations were used; the same TRAV1-2/TRAJ criteria combined with the canonical <code>DSNYQLI</code> motif defined MAIT cells, and barcodes were likewise reduced to the 16-mer. The corresponding 5′ expression matrix was matched to the VDJ file by GSM accession (the expression GSM precedes the paired VDJ GSM by one in this series).</p>
+</div>
+<div class="box gray note"><b class="tag">推导 / 防御</b>三个关键防呆写进方法：① 只用 productive TRA，避免非 productive 链假阳性；② 截 16mer 是实测发现的必要步骤（直接拼字符串匹配率仅 ~1.4%）；③ 明确排除 MN，防止被问"27% 怎么不拿来讲 CRC 特异性"。canonical 基序与宽松 TCR 定义并列报告（5,141 vs 4,113），审稿人质疑 TRAJ12/20 天然变异时可直接回应。</div>
+</div>
+
+<div class="method">
+<h3>2.3 Transcriptomic signature scoring and validation</h3>
+<div class="en">
+<p>Expression matrices were normalised to counts per 10,000 (CP10K) and log-transformed as log1p(CP10K). Gene-set scores were calculated as the arithmetic mean of log1p-normalised expression across the genes present in each set. The following gene sets were predefined from established MAIT-cell biology and used unchanged across cell-level and spatial analyses:</p>
+<ul>
+<li><b>MAIT core (7 genes, CORE7):</b> ZBTB16, KLRB1, SLC4A10, IL18RAP, IL18R1, CCR6, CXCR6. A 6-gene variant (<b>CORE6</b>) excluding ZBTB16 was used in spatial analyses after V2 revealed ZBTB16-dominated background.</li>
+<li><b>T-cell core (TCORE7):</b> CD3D, CD3E, CD3G, TRAC, CD8A, CD8B, CD247.</li>
+<li><b>Effector set (EFF8):</b> GNLY, NKG7, GZMB, PRF1, IFNG, CCL3, CCL4, TNF.</li>
+<li><b>Lineage-exclusion set:</b> CD4, FOXP3, IL17A, RORC, TRDC, TRGC1, TRGC2, MS4A1, LYZ, S100A8, S100A9.</li>
+<li><b>Additional diagnostic sets:</b> NK (NKG7, GNLY, KLRD1, NCAM1, FCGR3A, KLRF1) and epithelial (EPCAM, KRT8, KRT18, KRT19).</li>
+</ul>
+<p>In each of the eight GSE280312 replicates, the ability of CORE7 to discriminate TCR-defined MAIT cells from other productive-TCR⁺ T cells was quantified by the area under the receiver operating characteristic curve (ROC AUC), with a one-sided Mann–Whitney U test for higher scores in MAIT cells. Effector and exclusion scores were compared between the same groups to confirm that the signature captured a cytotoxic MAIT-like phenotype rather than a resting or doublet artefact. No signature parameters were fitted to the spatial datasets; all spatial scores are therefore out-of-sample applications of a TCR-validated signature.</p>
+</div>
+<div class="box gray note"><b class="tag">推导 / 防御</b>"No parameters were fitted to the spatial datasets" 是防循环论证的关键句。CORE6 去掉 ZBTB16 不是事后挑基因刷 AUC，而是 V2 诊断发现背景主导后的预设敏感性版本——写成 a priori 定义的变体更稳妥，并须在 Results 里如实交代发现顺序。须在 Results 中如实交代发现顺序，避免被认定为事后挑选基因。</div>
+</div>
+
+<div class="method">
+<h3>2.4 Visium V2 spatial scoring and autocorrelation</h3>
+<div class="en">
+<p>For GSE280313, spot-barcode matrices were filtered to <code>in_tissue = 1</code> and joined to full-resolution pixel coordinates from the accompanying <code>tissue_positions.csv.gz</code> files. CORE7, CORE6, TCORE7, EFF8, and NK scores were computed for every in-tissue spot as described in Section 2.3. Spatial localisation was assessed by (i) Pearson correlation between CORE7 and TCORE7, (ii) the fraction of top-decile CORE7 spots that also fell in the top quartile of TCORE7, and (iii) Moran's I computed on the hexagonal Visium lattice using the six array-coordinate neighbour offsets (0, ±2), (±1, ±1). To reduce the influence of non-T-cell background, a T-cell-restricted z-score was additionally calculated within the top 25% TCORE7 spots using CORE genes other than SLC4A10 (which is absent or negligible in V2), and Moran's I was recomputed on these z-scores. Between-sample differences were interpreted descriptively because the three sections (P2CRC, P3NAT, P5NAT) were not derived from matched patients.</p>
+</div>
+<div class="box gray note"><b class="tag">推导 / 防御</b>hex 六邻域偏移 (0,±2)/(±1,±1) 是 Visium array_row/array_col 标准邻接，写清楚避免被当成随意定义；明确"非配对切片、描述性解释"，堵住"你没做配对统计"的批评。</div>
+</div>
+
+<div class="method">
+<h3>2.5 Visium HD 8-µm bin processing</h3>
+<div class="en">
+<p>For GSE280315, the filtered feature-barcode HDF5 matrices and gzipped <code>tissue_positions.parquet.gz</code> files were downloaded at the individual GSM level. Bin size was parsed directly from barcodes using the regular expression <code>^s_(\d{3})um_(\d+)_(\d+)(?:-\d+)?$</code>; only 8-µm bins (<code>s_008um_ROW_COL</code>) were retained, and their grid row/column indices were extracted for spatial autocorrelation. Bins were aligned to tissue coordinates by barcode against the parquet table. Two scoring scales were computed: (i) log1p(CP10K) gene-set means, mirroring the cell-level pipeline, and (ii) raw UMI sums for CORE6 (core_UMI) and TCORE7 (Tcore_UMI), together with the number of distinct genes detected within each set and within CD3D/CD3E/CD3G/TRAC. Raw UMI counts were used for the primary depth-controlled comparison because log1p(CP10K) discretisation on sparse bins produces frequent ties and depth-dependent thresholds.</p>
+</div>
+<div class="box gray note"><b class="tag">推导 / 防御</b>parquet 坐标 + barcode 正则解析是 Visium HD 的实操门槛，写明可复现。特别强调"主分析用 raw UMI"的理由（稀疏离散化 ties 与深度依赖），这是整篇方法学最有价值的洞见之一，要放在 Methods 而不是只放 Discussion。</div>
+</div>
+
+<div class="method">
+<h3>2.6 Depth-controlled primary comparison and sensitivity analyses</h3>
+<div class="en">
+<p><b>Exploratory T-cell-restricted analysis.</b> In each sample, T-cell-rich bins were initially defined as bins with total UMI ≥50 and TCORE7 score in the top 25% of candidate bins, mirroring the V2 approach; a z-score of CORE6 (excluding ZBTB16) within these bins and a 4×4 aggregation into 32-µm meta-bins were computed, with eight-neighbour Moran's I quantifying spatial clustering.</p>
+<p><b>Primary depth-controlled comparison.</b> To remove the confounding effect of the ~6-fold difference in median UMI depth between P1CRC (147) and P3NAT (23), both samples were restricted to a common total-UMI window of 50–250. Within this window, a strict T-cell bin was defined as ≥2 genes detected among CD3D/CD3E/CD3G/TRAC <i>and</i> ≥2 TCORE7 UMI. For strict T-cell bins, we reported the median total and Tcore UMI, the CORE6 ≥1 and ≥2 UMI detection rates, the core_UMI/Tcore_UMI ratio, the number of bins with core_UMI z &gt; 2, per-gene detection rates for each CORE6 member and ZBTB16, and eight-neighbour Moran's I on core_UMI and its z-score. Between-sample differences in CORE6 detection were tested with a two-sided Fisher exact test.</p>
+<p><b>Depth-matching sensitivity.</b> Three independent depth-control strategies were compared: (1) the common 50–250 UMI window with relative T-rich thresholding on log1p(CP10K) scores; (2) binomial thinning of the deeper P1CRC matrix to the P3NAT median depth (retention probability p = 0.16, random seed 42), followed by T-rich thresholding; and (3) per-gene raw-UMI detection rates in UMI ≥50 T-rich bins. Discordance in effect direction across strategies was treated as evidence of depth-driven artefact rather than biological difference.</p>
+<p>All analyses were implemented in Python 3.13.9 with NumPy 2.3.5, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.9.1, h5py 3.15.1, pyarrow 21.0.0, and Matplotlib 3.10.6; analysis scripts are available at [repository URL].</p>
+</div>
+<div class="box gray note"><b class="tag">推导 / 防御</b>把"探索性口径"和"主分析口径"分开写，是诚实且投稿友好的写法：前者给出 10.62% vs 4.28% 的初始表象，后者揭示反转，正好构成论文的核心发现，而不是"我们改了阈值才得到阴性"。两种口径的代码与结果表都保留可查。</div>
+</div>
+
+<div class="method">
+<h3>2.7 Statistical analysis and reporting</h3>
+<div class="en">
+<p>Continuous comparisons between two groups used the Mann–Whitney U test; categorical detection rates used the Fisher exact test with odds ratios. Diagnostic discrimination was quantified by ROC AUC, with 95% confidence intervals obtained by stratified nonparametric bootstrap (2,000 resamples, random seed 42) both within each replicate and across the eight replicate-level AUC estimates. Spatial autocorrelation was quantified by Moran's I on the appropriate lattice (hexagonal for V2, eight-neighbour square grid for HD), with two-sided and one-sided significance assessed by 999 random permutations of the spot/bin values while preserving coordinates. Multiple testing was controlled within each predefined analysis family using the Benjamini–Hochberg false discovery rate: (i) the eight within-replicate signature-enrichment tests, (ii) the six V2 Moran's I permutation tests, (iii) the four HD Moran's I permutation tests, and (iv) the seven gene-level Fisher exact tests within each HD depth-control family. Two-sided p &lt; 0.05 and q &lt; 0.05 were considered statistically significant, except for the a priori one-sided signature-enrichment test. All plots and tables were generated directly from the analysis scripts to preserve traceability.</p>
+</div>
+<div class="box green note"><b class="tag">已补算</b>本节三项统计（bootstrap CI、999 次置换、BH FDR）已于 2026-12-23 全部执行，脚本 <code>data/add_stats.py</code>，输出见 <code>results/stats_supplement.txt</code> 及五张新增 CSV。Moran's I 复现值与原诊断表一致（V2 0.238/0.084/0.131/0.130/0.449/0.259；HD −0.080/−0.043）。</div>
+</div>
+
+<div class="method">
+<h3>2.8 Deconvolution rescue experiment and synthetic positive control</h3>
+<div class="en">
+<p>To test whether computational deconvolution could recover the MAIT-like signal from FFPE spatial data, we constructed a TCR-anchored single-cell reference from all eight GSE280312 DTC replicates (9,157 cells after quality filtering; 404 TCR-defined MAIT, 8,400 other productive T cells, 324 myeloid cells, and 29 NK cells; 19,241 unique genes detected in at least five cells). Because this reference comprises immune populations only, absolute deconvolution fractions must not be interpreted as whole-tissue cell proportions; they are used solely for relative comparison and for diagnosing false-positive allocation.</p>
+<p><b>RCTD.</b> Deconvolution was performed with spacexr 2.2.1 (<code>Reference</code>, <code>SpatialRNA</code>, <code>create.RCTD</code>, and <code>run.RCTD</code> with <code>doublet_mode = "full"</code>). Cell-type labels were supplied as a named factor and total UMI as column sums of the filtered matrices. For Visium V2, spots with ≥50 total UMI were retained (10,758 spots; <code>UMI_min = 50</code>); for Visium HD, 8 µm bins were aggregated in 4×4 barcode-grid blocks into 32 µm meta-bins (2,138 bins for P1CRC and 2,008 for P3NAT at ≥100 UMI; <code>UMI_min = 100</code>). Cell-type weights were taken from <code>results$weights</code> and Moran's I was computed on the corresponding lattice (hexagonal for V2, eight-neighbour square grid for HD32).</p>
+<p><b>UCASpatial-style entropy-weighted NNLS.</b> Following the core algorithm of Xu et al. (Nat Commun 2026), cell-identity gene expression profiles (cGEPs) were computed as the mean linear CP10K expression of each reference cell type. Gene-specific Shannon entropy across the K reference types was calculated as H<sub>g</sub> = −Σ<sub>c</sub> p<sub>gc</sub> log<sub>2</sub> p<sub>gc</sub> / log<sub>2</sub> K, and entropy weights were defined as w<sub>g</sub> = 1 − H<sub>g</sub>. Candidate markers were selected with Seurat <code>FindAllMarkers</code> (min.pct = 0.1, logfc.threshold = 0.15, top 300 genes per type) and retained if w<sub>g</sub> &gt; 0.5 (363 genes). For each spot/bin, non-negative proportions were obtained by weighted non-negative least squares (<code>nnls</code> 2.0) minimising ||diag(√w)(y − Mx)||<sub>2</sub><sup>2</sup> and normalising the fitted coefficients to sum to one. The official UCASpatial v1.6.0 R package requires RcppML ≥ 0.5.6, which is not installable in this environment (CRAN 0.3.7.1, no local C++ toolchain); we therefore implemented its entropy-weighting and WNNLS core directly, omitting the NMF cGEP-refinement step because the TCR-anchored reference labels are unambiguous. This distinction is disclosed rather than presented as an official-package run.</p>
+<p><b>Synthetic positive control.</b> To distinguish algorithmic insufficiency from absence of spatial signal, DTCs_Rep8 was held out from the reference (994 test cells: 41 MAIT, 908 other T, 39 myeloid, 6 NK). For each target MAIT fraction (3%, 5%, and 10%), 100 in-silico pseudo-spots were generated by sampling 60 cells per pseudo-spot with the specified MAIT proportion, summing raw counts across the sampled cells, and scaling each pseudo-spot to 20,000 total UMI. Both deconvolution procedures were applied to the same 300 pseudo-spots, and mean estimated MAIT fraction, bias, and detection rate (&gt;1%) were compared against the known ground truth.</p>
+</div>
+<div class="box green note"><b class="tag">已执行</b>脚本 <code>data/run_deconv.R</code>、<code>data/run_ucasp_impl.R</code>、<code>data/ucasp_core.R</code>、<code>data/run_posctrl.R</code>；汇总 <code>results/deconv_rescue_summary.csv</code>、<code>results/deconv_posctrl_summary.csv</code>、<code>results/deconv_rescue_figure.png</code>。阳性对照证实 RCTD 在纯 T 细胞背景下无偏检出 3% MAIT（偏差 +0.16 个百分点），因此真实组织中的救援失败不能归因于算法无能。</div>
+</div>
+
+<div class="method">
+<h3>2.9 Data and code availability</h3>
+<div class="en">
+<p>All datasets analysed in this study are publicly available from the Gene Expression Omnibus under accessions GSE164522, GSE280312, GSE280313, and GSE280315 (SuperSeries GSE280318). Processed result tables and figures are provided as Supplementary Files; analysis scripts are deposited at [repository URL / DOI]. No ethical approval was required because only de-identified public data were analysed.</p>
+</div>
+</div>
+
+<div class="pagebreak"></div>
+<h2>三、统计三件套补算结果（2026-12-23 已执行）</h2>
+<p class="small">脚本 <code>data/add_stats.py</code>；汇总 <code>results/stats_supplement.txt</code>；明细 <code>gse280312_auc_ci.csv</code>、<code>gse280313_moran_perm.csv</code>、<code>gse280315_hd_moran_perm.csv</code>、<code>gse280315_hd_gene_fdr.csv</code>。所有置换检验的 Moran's I 点估计与原诊断表逐项一致，确认口径未漂移。</p>
+
+<h3>3.1 AUC bootstrap 95% CI（GSE280312，B=2,000，seed=42）</h3>
+<table>
+<tr><th>重复</th><th>MAIT / 其他 T</th><th>AUC</th><th>95% CI</th><th>BH q（单侧 MWU）</th></tr>
+<tr><td>Rep1</td><td>67 / 1,618</td><td>0.8605</td><td>0.8221–0.8956</td><td>1.35e-23</td></tr>
+<tr><td>Rep2</td><td>55 / 998</td><td>0.8609</td><td>0.8238–0.8954</td><td>1.34e-19</td></tr>
+<tr><td>Rep3</td><td>56 / 975</td><td>0.8354</td><td>0.7934–0.8757</td><td>1.44e-17</td></tr>
+<tr><td>Rep4</td><td>48 / 1,015</td><td>0.8165</td><td>0.7758–0.8570</td><td>4.27e-14</td></tr>
+<tr><td>Rep5</td><td>41 / 863</td><td>0.8052</td><td>0.7450–0.8611</td><td>1.39e-11</td></tr>
+<tr><td>Rep6</td><td>38 / 839</td><td>0.8393</td><td>0.7834–0.8925</td><td>4.85e-13</td></tr>
+<tr><td>Rep8</td><td>41 / 908</td><td>0.8499</td><td>0.7943–0.8996</td><td>1.43e-14</td></tr>
+<tr><td>Rep9</td><td>58 / 1,184</td><td>0.8502</td><td>0.8086–0.8875</td><td>1.34e-19</td></tr>
+<tr><td><b>跨重复均值</b></td><td>8 重复</td><td><b>0.8397</b></td><td><b>0.8260–0.8523</b></td><td>SD = 0.0202</td></tr>
+</table>
+<div class="box green note"><b class="tag">判读</b>8 个重复的 CI 下限全部 ≥ 0.745，跨重复均值 CI 窄（0.826–0.852），说明 signature 判别力稳定，不是某个重复拉出来的。这段可直接填进 Fig. 3A 的误差棒与 Table 3。</div>
+
+<h3>3.2 Moran's I 999 次置换检验（双侧 + 单侧 p）</h3>
+<table>
+<tr><th>平台</th><th>样本</th><th>指标</th><th>Moran's I</th><th>置换均值 ± SD</th><th>p（双侧）</th><th>BH q</th></tr>
+<tr><td>V2</td><td>P2CRC</td><td>core7 全 spot</td><td>+0.2377</td><td>−0.0004 ± 0.0090</td><td>0.002</td><td>0.002</td></tr>
+<tr><td>V2</td><td>P2CRC</td><td>core T 限制 z</td><td>+0.0838</td><td>−0.0001 ± 0.0090</td><td>0.002</td><td>0.002</td></tr>
+<tr><td>V2</td><td>P3NAT</td><td>core7 全 spot</td><td>+0.1309</td><td>−0.0004 ± 0.0092</td><td>0.002</td><td>0.002</td></tr>
+<tr><td>V2</td><td>P3NAT</td><td>core T 限制 z</td><td>+0.1299</td><td>−0.0003 ± 0.0093</td><td>0.002</td><td>0.002</td></tr>
+<tr><td>V2</td><td>P5NAT</td><td>core7 全 spot</td><td>+0.4494</td><td>−0.0007 ± 0.0114</td><td>0.002</td><td>0.002</td></tr>
+<tr><td>V2</td><td>P5NAT</td><td>core T 限制 z</td><td>+0.2594</td><td>−0.0001 ± 0.0119</td><td>0.002</td><td>0.002</td></tr>
+<tr><td>HD</td><td>P1CRC</td><td>core6 UMI（严格 T-bin，n=1,443）</td><td>−0.0799</td><td>−0.0008 ± 0.0677</td><td>0.234</td><td>0.468</td></tr>
+<tr><td>HD</td><td>P3NAT</td><td>core6 UMI（严格 T-bin，n=59）</td><td>−0.0429</td><td>−0.0407 ± 0.6596</td><td>1.000</td><td>1.000</td></tr>
+</table>
+<div class="box red note"><b class="tag">关键判读</b>① V2 六项均显著（p=0.002，置换检验下限），但这只能说明<b>有空间自相关</b>——结合 ZBTB16 主导与 T 限制后 I 降至 0.084–0.259，聚集的是黏膜/背景，不是 MAIT 边界带，写稿时切勿把"显著"写成"MAIT 空间聚集"；② HD 严格 T-bin <b>未检出显著聚集</b>（p=0.234 / 1.000），因此只能表述"无聚集证据"，不能说"显著互斥"；③ P3NAT 仅 59 个严格 T-bin，置换分布 SD 高达 0.66，该样本的 Moran's I 统计功效极弱，须明确列为局限。</div>
+
+<h3>3.3 BH FDR：Visium HD 基因级 Fisher exact 检验</h3>
+<table>
+<tr><th>分析族</th><th>基因</th><th>P1CRC 检出</th><th>P3NAT 检出</th><th>OR (P1CRC/P3NAT)</th><th>p</th><th>BH q</th></tr>
+<tr><td>主分析（严格 T-bin）</td><td><b>KLRB1</b></td><td>7.28% (105/1,443)</td><td>22.03% (13/59)</td><td>0.278</td><td>4.08e-4</td><td><b>0.0029</b></td></tr>
+<tr><td>主分析</td><td>IL18RAP</td><td>0.90% (13/1,443)</td><td>5.08% (3/59)</td><td>0.170</td><td>0.0224</td><td>0.0784</td></tr>
+<tr><td>主分析</td><td>SLC4A10</td><td>0.00% (0/1,443)</td><td>0.00% (0/59)</td><td>—</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>主分析</td><td>IL18R1 / CCR6 / CXCR6 / ZBTB16</td><td>0.62–2.36%</td><td>1.70–3.39%</td><td>0.18–1.40</td><td>0.066–1.000</td><td>0.155–1.000</td></tr>
+<tr><td>探索性（UMI≥50 T-rich）</td><td>全部 7 基因</td><td>0.014–0.097%</td><td>0.228–5.045%</td><td>0.0085–0.086</td><td>&lt;1e-63 至下溢</td><td>&lt;1e-63 至下溢</td></tr>
+</table>
+<div class="box amber note"><b class="tag">判读</b>主分析经 BH 校正后<b>仅 KLRB1 达 q&lt;0.05，且方向是癌旁更高</b>；SLC4A10 在两样本严格 T-bin 内均为 0 检出；IL18RAP 边缘（q=0.078）。探索性大样本家族中 7 个基因全部极显著且 OR 全部 &lt;0.1，方向同样指向癌旁/正常黏膜背景更高——即两种口径下都<b>不存在肿瘤富集</b>。p=0 为浮点下溢，成稿写作 <code>p &lt; 1e-300</code>。</div>
+
+<h3>3.4 反卷积救援实验与合成阳性对照（2026-12-23 已执行）</h3>
+<p class="small">脚本 <code>data/run_deconv.R</code>、<code>data/run_ucasp_impl.R</code>、<code>data/ucasp_core.R</code>、<code>data/run_posctrl.R</code>、<code>data/summarize_deconv.py</code>；汇总 <code>results/deconv_rescue_summary.csv</code>、<code>results/deconv_posctrl_summary.csv</code>；图 <code>results/deconv_rescue_figure.png</code>。</p>
+
+<table>
+<tr><th>算法</th><th>真实 MAIT 比例</th><th>平均估计</th><th>SD</th><th>偏差</th><th>检出率 (&gt;1%)</th></tr>
+<tr><td rowspan="3">RCTD（官方 spacexr 2.2.1）</td><td>3%</td><td>3.16%</td><td>3.10%</td><td><b>+0.16 pp</b></td><td>0.69</td></tr>
+<tr><td>5%</td><td>5.28%</td><td>3.22%</td><td><b>+0.28 pp</b></td><td>0.94</td></tr>
+<tr><td>10%</td><td>9.73%</td><td>4.38%</td><td><b>−0.27 pp</b></td><td>1.00</td></tr>
+<tr><td rowspan="3">UCASpatial 风格熵权 WNNLS</td><td>3%</td><td>4.62%</td><td>4.79%</td><td>+1.62 pp</td><td>0.62</td></tr>
+<tr><td>5%</td><td>6.75%</td><td>5.45%</td><td>+1.75 pp</td><td>0.80</td></tr>
+<tr><td>10%</td><td>12.61%</td><td>5.94%</td><td>+2.61 pp</td><td>0.97</td></tr>
+</table>
+<div class="box green note"><b class="tag">阳性对照结论</b>在已知比例、20,000 UMI/spot 的纯 T 细胞合成 pseudo-spot 中，<b>RCTD 无偏检出 3% MAIT</b>（偏差 +0.16 个百分点），UCASP 风格 WNNLS 单调追踪但系统高估 1.5–1.6 倍。→ 算法本身具备检出 3% 稀有亚群的能力，因此真实组织中的救援失败不能归咎于"算法不够强"。</div>
+
+<table>
+<tr><th>平台</th><th>算法</th><th>肿瘤切片</th><th>均值 MAIT</th><th>癌旁切片</th><th>均值 MAIT</th><th>Moran's I（肿瘤 / 癌旁）</th></tr>
+<tr><td>Visium V2</td><td>RCTD</td><td>P2CRC</td><td>3.53%</td><td>P3NAT / P5NAT</td><td>5.23% / 4.89%</td><td>0.299 / 0.010 · 0.263</td></tr>
+<tr><td>Visium HD 32 µm</td><td>RCTD</td><td>P1CRC</td><td>1.70%</td><td>P3NAT</td><td>2.41%</td><td>0.159 / 0.102</td></tr>
+<tr><td>Visium V2</td><td>UCASP 风格 WNNLS</td><td>P2CRC</td><td>17.46%</td><td>P3NAT / P5NAT</td><td>17.04% / 17.66%</td><td>0.470 / 0.113 · 0.175</td></tr>
+<tr><td>Visium HD 32 µm</td><td>UCASP 风格 WNNLS</td><td>P1CRC</td><td>16.25%</td><td>P3NAT</td><td>16.62%</td><td>0.231 / 0.228</td></tr>
+</table>
+<div class="box red note"><b class="tag">判读（全文收口）</b>① <b>RCTD 在两代平台上均给出"癌旁略高于肿瘤"的方向</b>，与 scRNA 层面原发瘤 2.3 倍富集相反，且与合成阳性对照的无偏表现形成鲜明对照——说明真实空间切片里 MAIT 特异转录本根本不足以支撑可靠反卷积；② <b>UCASP 风格熵权 WNNLS 出现系统性错配</b>（MAIT ~17% 在肿瘤与癌旁几乎恒定，Myeloid ~74%），根因是参考矩阵仅含免疫细胞、缺失上皮/间质，WNNLS 把大量组织背景硬摊给 MAIT。③ 这构成一条新的方法学警示：<b>稀有亚群反卷积必须同时满足"参考覆盖空间主要细胞类型"与"合成阳性对照验证"两个前提，否则数值看似精确、方向却是错的</b>。绝对比例不可解释为全组织细胞占比，仅用于相对比较与假阳性诊断。</div>
+
+<h2>四、中文方法学速查：每一步的推导与审稿防御</h2>
+<table>
+<tr><th style="width:22%">方法环节</th><th style="width:38%">为什么这么做（推导）</th><th>审稿人最可能问 / 回应</th></tr>
+<tr><td>用 TCR 而不是 marker 当金标准</td><td>Vα7.2 单标会染常规 CD4/CD8 T；只有 TRAV1-2 + TRAJ33/12/20（+DSNYQLI）能定义 MAIT。若用转录本 signature 自证 signature，是循环论证</td><td>"TCR 也会漏掉 MAIT-like" → 承认，本文评估的是 TCR 锚定亚群的可检出性，不代表全部表型 MAIT-like</td></tr>
+<tr><td>barcode 截 16mer</td><td>GSE164522 VDJ 全后缀 <code>-1</code>，表达矩阵后缀样本特异 <code>-28/-30/-51</code>；不截仅匹配 ~1,200 个，截后 98.0%</td><td>"是否引入 barcode 碰撞" → 16mer 是 10x 标准细胞条码长度，跨样本组合唯一</td></tr>
+<tr><td>AUC 0.840 而非直接用 signature 做空间</td><td>先在单细胞独立队列证明 signature 有效，才能把空间失败归因于平台灵敏度而非 marker 选错</td><td>"7 基因是不是过拟合" → 参数未在空间数据上拟合，且 CORE6 去 ZBTB16 后方向仍一致</td></tr>
+<tr><td>V2 拆出 ZBTB16 单项</td><td>ZBTB16 在 V2 全 spot 均分 0.53–1.33，其余 6 基因仅 0.03–0.14，且癌旁最高；不拆会把黏膜背景读成 MAIT</td><td>"去掉一个基因是不是 cherry-picking" → 同时报告 CORE7 与 CORE6，且 CORE6 的依据是单基因贡献度诊断，结果对两者一致</td></tr>
+<tr><td>HD 用 raw UMI 而非 log CP10K</td><td>8 µm bin 稀疏（严格 T-bin 中位 T-core 仅 2 UMI），log CP10K 离散化造成 ties，T-rich 阈值随深度漂移，两种匹配口径给出相反方向</td><td>"为什么改口径" → 探索性与主分析两套口径全部公开报告，反转本身即是本文发现</td></tr>
+<tr><td>共同 UMI 窗口 50–250 + 严格 T-bin</td><td>P1CRC 中位 147 UMI、P3NAT 23 UMI，差 ~6 倍；限制共同窗口并强制 ≥2 个 CD3/TRAC 基因检出，才能保证比较的是同类 T 细胞 bin</td><td>"P3NAT 只有 59 个 T-bin，功效不足" → 主动写为局限；OR=0.418 的作用是排除肿瘤富集方向，而非确证癌旁富集</td></tr>
+<tr><td>Moran's I 取负值</td><td>负值表示相邻 bin 的信号比随机更不相似（散在/互斥），直接否定"成片边界带"的空间主张</td><td>"Moran's I 是否需要置换检验" → 拟补 999 次置换给出 p 值，当前点估计已足够支撑 NO-GO</td></tr>
+</table>
+
+<h2>五、写稿边界与风险（不粉饰）</h2>
+<div class="box red"><b class="tag">红线</b>① <b>不得主张"MAIT 在 CRC 肿瘤内/边界有特定空间生态位"</b>——V2 与 HD 双阴性，且已发表文献（Sundström 2015/2019、Zabijak 2015、Li 2020、Yang <i>Gut</i> 2026）已把 CRC MAIT 描述性结论占满；② <b>不得把 OR=0.418 或 KLRB1 q=0.0029 解读成"癌旁 MAIT 更多"</b>——P3NAT 严格 T-bin 仅 59 个、置换分布 SD 高达 0.66，只能得出"无肿瘤富集"；③ <b>不得把 V2 Moran's I 显著（p=0.002）写成"MAIT 空间聚集"</b>——聚集的是 ZBTB16 主导的背景；④ <b>不得把 MN 27.23% 当 CRC 特异性证据</b>——那是肝组织富集；⑤ <b>不得把反卷积输出的 MAIT 比例当全组织真实占比</b>——参考仅含免疫细胞，UCASP 风格 WNNLS 的 ~17% 是背景错配而非生物学；RCTD 的 1.7%–5.2% 同样只能在相对比较意义上解读。</div>
+<div class="box purple"><b class="tag">天花板</b>这是方法学质控，不产生新生物学。3–5 分三区可投，但冲不上高分刊；且必须导师认可"不产生新机制也能毕业"。投稿前须完成 PubMed + Embase + WoS 系统检索确认无撞，尤其排查 2026 下半年新上线的空间稀有亚群检出限文章。</div>
+
+<div class="footer">生成于 2026-12-23 ｜ 所有数值均来自 <code>results/results/</code> 已复算结果 ｜ Methods 参数与 <code>analyze.py</code>、<code>part_a_refine.py</code>、<code>part_c_spatial.py</code>、<code>part_d_hd.py</code>、<code>part_d_hd_match.py</code>、<code>part_d_hd_clean.py</code> 一致；统计补算见 <code>add_stats.py</code>；反卷积救援见 <code>run_deconv.R</code>、<code>run_ucasp_impl.R</code>、<code>ucasp_core.R</code>、<code>run_posctrl.R</code></div>
+</div></body></html>

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.Rhistory
+.RData
+.Rproj.user
+.git/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+# Large raw GEO inputs are never committed; see data_index/GEO_INPUTS.tsv
+*.h5
+*.bam
+*.cram
+*.fastq.gz

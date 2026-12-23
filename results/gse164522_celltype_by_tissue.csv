@@ -1,0 +1,7 @@
+tissue,CD45-,Lymphoid-B,Lymphoid-T-NK,MAST,Myeloid
+PBMC,26,5871,37821,9,3246
+lymph node,212,20168,25492,52,1599
+metastasis normal,619,2393,44723,7,10922
+metastasis tumor,850,2808,27534,142,6025
+primary normal,1202,15031,12157,173,1232
+primary tumor,1031,11082,21247,1151,3018

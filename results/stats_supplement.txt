@@ -1,0 +1,44 @@
+AUC bootstrap 95% CI (B=2000, seed=42)
+      rep  n_mait  n_other_t    auc  auc_ci95_lo  auc_ci95_hi  p_mwu_onesided    B         q_bh
+DTCs_Rep1      67       1618 0.8605       0.8221       0.8956    1.689996e-24 2000 1.351997e-23
+DTCs_Rep2      55        998 0.8609       0.8238       0.8954    5.035164e-20 2000 1.342710e-19
+DTCs_Rep3      56        975 0.8354       0.7934       0.8757    7.175694e-18 2000 1.435139e-17
+DTCs_Rep4      48       1015 0.8165       0.7758       0.8570    3.204977e-14 2000 4.273303e-14
+DTCs_Rep5      41        863 0.8052       0.7450       0.8611    1.391447e-11 2000 1.391447e-11
+DTCs_Rep6      38        839 0.8393       0.7834       0.8925    4.246410e-13 2000 4.853040e-13
+DTCs_Rep8      41        908 0.8499       0.7943       0.8996    8.938453e-15 2000 1.430153e-14
+DTCs_Rep9      58       1184 0.8502       0.8086       0.8875    3.388883e-20 2000 1.342710e-19
+Mean AUC=0.8397  CI95=[0.8260, 0.8523]  SD=0.0202
+
+Moran's I permutation (B=999, seed=42) - Visium V2
+ platform sample           metric neighbour  moranI  perm_mean  perm_sd  p_greater  p_less  p_two_sided    n   B  q_bh
+Visium V2  P2CRC   core7_allspots      hex6  0.2377    -0.0004   0.0090      0.001     1.0        0.002 4269 999 0.002
+Visium V2  P2CRC coreT_z_top25pct      hex6  0.0838    -0.0001   0.0090      0.001     1.0        0.002 4269 999 0.002
+Visium V2  P3NAT   core7_allspots      hex6  0.1309    -0.0004   0.0092      0.001     1.0        0.002 3887 999 0.002
+Visium V2  P3NAT coreT_z_top25pct      hex6  0.1299    -0.0003   0.0093      0.001     1.0        0.002 3887 999 0.002
+Visium V2  P5NAT   core7_allspots      hex6  0.4494    -0.0007   0.0114      0.001     1.0        0.002 2638 999 0.002
+Visium V2  P5NAT coreT_z_top25pct      hex6  0.2594    -0.0001   0.0119      0.001     1.0        0.002 2638 999 0.002
+
+Moran's I permutation (B=999, seed=42) - Visium HD
+sample    metric   neighbour  moranI  perm_mean  perm_sd  p_greater  p_less  p_two_sided    n   B  q_bh
+ P1CRC core6_umi rook+queen8 -0.0799    -0.0008   0.0677      0.884   0.117        0.234 1443 999 0.468
+ P1CRC   core6_z rook+queen8 -0.0799    -0.0008   0.0677      0.884   0.117        0.234 1443 999 0.468
+ P3NAT core6_umi rook+queen8 -0.0429    -0.0407   0.6596      0.655   0.539        1.000   59 999 1.000
+ P3NAT   core6_z rook+queen8 -0.0429    -0.0407   0.6596      0.652   0.426        0.852   59 999 1.000
+
+Gene-level Fisher exact + BH FDR - Visium HD
+                   family    gene  n_P1CRC  k_P1CRC  pct_P1CRC  n_P3NAT  k_P3NAT  pct_P3NAT  OR_P1CRC_vs_P3NAT      p_fisher          q_bh
+      primary_clean_Tbins   KLRB1     1443      105      7.277       59       13     22.034             0.2777  4.077387e-04  2.854171e-03
+      primary_clean_Tbins SLC4A10     1443        0      0.000       59        0      0.000                inf  1.000000e+00  1.000000e+00
+      primary_clean_Tbins IL18RAP     1443       13      0.901       59        3      5.085             0.1697  2.239619e-02  7.838668e-02
+      primary_clean_Tbins  IL18R1     1443       11      0.762       59        1      1.695             0.4455  3.828760e-01  5.360264e-01
+      primary_clean_Tbins    CCR6     1443       23      1.594       59        2      3.390             0.4616  2.572553e-01  4.501968e-01
+      primary_clean_Tbins   CXCR6     1443       34      2.356       59        1      1.695             1.3996  1.000000e+00  1.000000e+00
+      primary_clean_Tbins  ZBTB16     1443        9      0.624       59        2      3.390             0.1789  6.644140e-02  1.550299e-01
+exploratory_UMIge50_Trich   KLRB1   116895      113      0.097   193803     4706      2.428             0.0389  0.000000e+00  0.000000e+00
+exploratory_UMIge50_Trich SLC4A10   116895       21      0.018   193803      442      0.228             0.0786  6.244582e-64  6.244582e-64
+exploratory_UMIge50_Trich IL18RAP   116895       16      0.014   193803      666      0.344             0.0397 5.203557e-112 9.106225e-112
+exploratory_UMIge50_Trich  IL18R1   116895       36      0.031   193803      856      0.442             0.0694 4.555912e-127 1.063046e-126
+exploratory_UMIge50_Trich    CCR6   116895       40      0.034   193803      765      0.395             0.0864 1.317827e-106 1.537464e-106
+exploratory_UMIge50_Trich   CXCR6   116895       31      0.027   193803      747      0.385             0.0686 1.669136e-111 2.336790e-111
+exploratory_UMIge50_Trich  ZBTB16   116895       53      0.045   193803     9777      5.045             0.0085  0.000000e+00  0.000000e+00

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "TCR-anchored detectability of rare T-cell subsets in FFPE spatial transcriptomics"
+type: software
+authors:
+  - family-names: "Yao"
+    affiliation: "Colorectal / intestinal pathology research"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-23"
+keywords:
+  - spatial transcriptomics
+  - Visium HD
+  - MAIT cells
+  - TCR
+  - detection limit
+  - deconvolution
+  - colorectal cancer

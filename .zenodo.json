@@ -1,0 +1,30 @@
+{
+  "title": "TCR-anchored detectability of rare T-cell subsets in FFPE spatial transcriptomics: code and results",
+  "description": "Reproducible analysis code, core results tables/figures, Methods draft, and systematic collision-check reports for the TCR-anchored assessment of MAIT-like cell detectability in colorectal cancer FFPE spatial transcriptomics (GSE164522, GSE280312, GSE280313, GSE280315). Raw GEO files are NOT bundled; see data_index/GEO_INPUTS.tsv.",
+  "license": "MIT",
+  "upload_type": "software",
+  "keywords": [
+    "spatial transcriptomics",
+    "Visium HD",
+    "MAIT cells",
+    "TCR",
+    "detection limit",
+    "deconvolution",
+    "colorectal cancer",
+    "FFPE"
+  ],
+  "creators": [
+    {
+      "name": "Yao",
+      "affiliation": "Department of Pathology / Colorectal Research, China"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/REPLACE_OWNER/mait-detectability-spatial-transcriptomics",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Zenodo metadata template. If using Zenodo's GitHub integration, edit creators/affiliation and title on the Zenodo deposition web form before publishing."
+}

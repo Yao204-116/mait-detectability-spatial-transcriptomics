@@ -1,0 +1,78 @@
+====================================================================
+投稿前商业库补检操作包（Embase Ovid + Web of Science Core Collection）
+稿件：TCR-anchored assessment of rare T-cell subpopulation detectability
+      in FFPE spatial transcriptomics: a cautionary case of MAIT-like
+      cells in colorectal cancer
+生成：2026-12-23 ｜ 说明：本机无商业库订阅，以下检索式尚未在 Embase/WoS 执行
+====================================================================
+
+【已完成的部分（保留）】
+- PubMed E-utilities（官方）：16 条宽/短检索式，全部执行
+- Europe PMC REST（MEDLINE + PMC 全文）：含 7 条全文短语检索
+- OpenAlex（WoS 收录期刊代理）：部分请求 429，已如实记录
+- 去重 1,330 条 → 四轴筛选 37 条 → 精读 27 篇 → 直接撞车 0 篇，近邻必引 6 篇
+
+【步骤 1：Ovid Embase 检索（建议用学校 VPN / 图书馆终端）】
+进入 Ovid → 选择 Embase (1974 to present) → 用 Advanced Search 逐条输入：
+
+1. ('spatial transcriptomics' OR 'Visium' OR 'Visium HD' OR 'spatial gene expression').ti,ab,kw.
+2. ('limit of detection' OR detectability OR 'detection limit' OR sensitivity OR 'rare cell' OR 'low abundance' OR 'low-abundance' OR sparse).ti,ab,kw.
+3. ('T-cell receptor' OR TCR OR 'TRAV1-2' OR 'TRAJ33' OR 'TCR-anchored' OR MAIT OR 'mucosal-associated invariant T').ti,ab,kw.
+4. ('deconvolution' OR RCTD OR UCASpatial OR 'cell2location' OR 'signature scoring').ti,ab,kw.
+5. (colorectal OR colon OR rectal OR CRC OR 'colonic neoplasm').ti,ab,kw.
+6. 1 AND 2 AND (3 OR 4) AND 5
+7. 6 AND (human OR humans).tm.
+8. 7 AND (2020:2026).yr. AND english.la.
+9. 限 Emtree 受控词补充检索：('Spatial Transcriptomics'/exp OR 'Visium'/exp) AND ('Limit of Detection'/exp OR 'Rare Cells'/exp) AND ('T Cell Receptor'/exp OR 'Mucosal Associated Invariant T Cell'/exp)
+
+导出：Results → Export → RIS / CSV，字段含 Title, Authors, Journal, Year, DOI, PMID, Embase ID, Abstract。
+
+【步骤 2：Web of Science Core Collection 检索】
+基本检索（Advanced Search）逐条输入：
+
+#1  TS=("spatial transcriptomics" OR "Visium" OR "Visium HD" OR "spatial gene expression")
+#2  TS=("limit of detection" OR detectability OR "detection limit" OR sensitivity OR "rare cell" OR "low-abundance")
+#3  TS=(TCR OR "T-cell receptor" OR "TRAV1-2" OR "TCR-anchored" OR MAIT OR "mucosal-associated invariant T")
+#4  TS=(deconvolution OR RCTD OR UCASpatial OR cell2location)
+#5  TS=(colorectal OR colon OR rectal OR CRC)
+#6  #1 AND #2 AND (#3 OR #4) AND #5
+#7  #6 AND TS=(human OR humans)
+#8  #7 AND PY=(2020-2026) AND LA=(English)
+#9  另跑一条专查短语：TS=("TCR-anchored" AND "spatial transcriptomics")   [预期 0 命中]
+
+限定：Web of Science Core Collection（勾选 SCI-EXPANDED、ESCI、CPCI 视单位口径），
+Document Types 保留 Article / Review / Early Access / Preprint。
+导出：全记录 + 引用的参考文献 → plain text / RIS，每次上限 500 条，分批导出。
+
+【步骤 3：与已有记录去重】
+用 Zotero（或 Python 按 DOI 小写 + PMID 去重）合并下列文件：
+- data/search/all_merged.json（1,330 条已合并记录）
+- Embase 导出 RIS
+- WoS 导出 RIS
+去重后按标题/摘要快速筛，重点看是否出现：
+  * 以 TCR / TRAV1-2 为锚点评估 FFPE 空间转录组稀有 T 细胞检出限
+  * MAIT-like + Visium V2/HD + 反卷积失败/假阳性
+  * 2026 年 12 月后新上线的预印本或 Early Access
+
+【步骤 4：PRISMA 记录表模板（填完再进稿件 Methods）】
+Database          | Records identified | Duplicates removed | Screened | Full-text assessed | Included as direct collision
+PubMed            | __________________ | __________________ | ________ | __________________ | ______
+Europe PMC        | __________________ | __________________ | ________ | __________________ | ______
+OpenAlex          | __________________ | __________________ | ________ | __________________ | ______
+Embase (Ovid)     | __________________ | __________________ | ________ | __________________ | ______
+WoS Core Coll.    | __________________ | __________________ | ________ | __________________ | ______
+
+【已知近邻（补检若命中同一批，按此口径处理，不算撞车）】
+PMID 38787371 Spotless (eLife 2024)               → 泛稀有细胞反卷积退化，必引
+PMID 41509391 FlashDeconv (bioRxiv 2026)          → resolution horizon，必引+差异化
+PMID 42709043 Ref selection (Int J Cancer 2027)   → 参考组成影响，必引
+PMID 42970540 SWIMR (PLoS Genet 2026)             → 多参考整合，必引
+PMID 41648323 Benchmarking (bioRxiv 2026)         → marker 打分适合稀有细胞，必引
+PMID 40473992 Oliveira (Nat Genet 2025)           → 数据来源论文，全文 0 次提及 MAIT，划界引用
+PMID 42156170 Yang (Gut 2026)                     → LS 癌前 MAIT 生物学，划界引用
+
+【完成后】
+把 PRISMA 表与最终检索日期写入稿件 Methods 的 Literature collision check /
+Systematic scoping search 段，并更新论文框架中的"待补"框；随后为代码仓库
+（MAIT_detectability_repo/）打 tag 并生成 Zenodo DOI 填入 Data Availability。
+====================================================================

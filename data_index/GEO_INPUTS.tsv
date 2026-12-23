@@ -1,0 +1,5 @@
+accession	platform	required_files	approx_size	notes
+GSE164522	10x 5' GEX + VDJ	GSE164522_vdj_final.csv.gz; GSE164522_CRLM_metadata.csv.gz	~1.2 GB	TCR ground truth; 78,647 productive TRA+, 5,141 strict MAIT
+GSE280312	10x Flex GEX + VDJ (DTC, 8 reps)	filtered_feature_bc_matrix.h5 per rep; VDJ csv.gz per rep	~124 MB	paired scRNA/VDJ reference for RCTD + signature AUC
+GSE280313	Visium V2 FFPE CRC	filtered_feature_bc_matrix.h5; spatial/tissue_positions_list.csv.gz	~300 MB	P2CRC / P3NAT / P5NAT
+GSE280315	Visium HD 8 um FFPE CRC	binned_outputs/square_008um filtered h5 + spatial csv	~3 GB	P1CRC / P3NAT; 8um -> 32um meta-bin aggregation

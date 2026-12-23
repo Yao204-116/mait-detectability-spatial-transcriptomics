@@ -1,0 +1,3 @@
+sample,bins_in_window,n_tbin,pct_tbin,median_umi_tbin,median_tcore_umi,core_umi_mean,core_per_tcore,pct_tbin_core_ge1,pct_tbin_core_ge2,hotspot_z2,pct_hotspot_z2,moranI_core_umi,moranI_z,det_KLRB1,det_SLC4A10,det_IL18RAP,det_IL18R1,det_CCR6,det_CXCR6,det_ZBTB16
+P1CRC,216285,1443,0.284,183.0,2.0,0.137,0.058,12.47,1.18,180,12.47,-0.08,-0.08,7.28,0.0,0.9,0.76,1.59,2.36,0.62
+P3NAT,124777,59,0.012,174.0,2.0,0.424,0.1786,25.42,10.17,3,5.08,-0.043,-0.043,22.03,0.0,5.08,1.69,3.39,1.69,3.39

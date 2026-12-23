@@ -112,6 +112,16 @@ def main():
         print("Created GitHub repo:", gh_url)
     elif st == 422 and "already exists" in str(resp).lower():
         print("GitHub repo already exists, reusing:", gh_url)
+    elif st == 403:
+        # Fine-grained PATs cannot create repositories; reuse one created on the web.
+        st2, r2 = api("https://api.github.com/repos/%s/%s" % (owner, args.repo_name), token=gh_token)
+        if st2 == 200:
+            print("Token lacks repo-creation permission; reusing existing repo:", gh_url)
+        else:
+            print("ERROR: token cannot create repositories (HTTP 403).")
+            print("Fix: create an EMPTY public repository named '%s' on github.com (no README/license), "
+                  "then rerun this script; or switch to a classic PAT with 'repo' scope." % args.repo_name)
+            sys.exit(1)
     else:
         print("ERROR creating repo (HTTP %s): %s" % (st, str(resp)[:400]))
         sys.exit(1)

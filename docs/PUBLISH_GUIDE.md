@@ -7,8 +7,9 @@
 
 1. **GitHub Personal Access Token**
    - https://github.com/settings/personal-access-tokens/new （Fine-grained）或 classic PAT
-   - 权限最小集：允许创建 public repository；`Contents: Read and Write`、`Metadata: Read`
-   - Classic PAT 勾 `repo` 即可
+   - **注意**：Fine-grained PAT **不能创建新仓库**（`POST /user/repos` 会返回 403）。两条路任选其一：
+     - 先在 github.com/new 网页建一个**空 public 仓库**（不勾 README / license / .gitignore），再给 fine-grained PAT 授权该仓库 `Contents: Read and Write` + `Metadata: Read`；
+     - 或直接用 **classic PAT 勾 `repo`**，脚本可自动建仓。
 
 2. **Zenodo Personal Access Token**
    - https://zenodo.org/account/settings/applications/tokens/new

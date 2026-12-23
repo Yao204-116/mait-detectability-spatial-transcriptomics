@@ -54,7 +54,7 @@ li{margin:4px 0}
 
 <div class="box green"><b class="tag">已完成</b>四套公共数据全部复算完毕：GSE164522（TCR ground truth + 转录本簇对应）、GSE280312（独立 8 重复 signature AUC 0.840）、GSE280313 Visium V2（ZBTB16 背景主导）、GSE280315 Visium HD（8 µm bin 深度受控 NO-GO + 方向反转陷阱）。原始图与表见 <code>data/results/</code>。</div>
 
-<div class="box amber"><b class="tag">待补</b>① <b>PubMed + Europe PMC（含全文）+ OpenAlex 系统查重已完成：0 直接撞车、6 篇近邻需正面引用</b>，详见 <code>results/系统检索查重报告.html</code>（桌面 PDF 同名）；但 <b>Embase（Ovid）与 WoS Core Collection 商业库无机构订阅，未直连</b>，投稿前须用学校账号按 <code>results/Embase_WoS_补检操作包.txt</code> 补跑一次；② <b>可复现代码仓库已整理完毕</b>（<code>MAIT_detectability_repo/</code>，72 文件含 SHA256 清单与 README），已打 tag <code>v1.0.0</code>，待推送至 GitHub 并生成 Zenodo DOI 后回填 Data/Code Availability；③ <b>投稿推荐已完成</b>，首选 CSBJ，详见 <code>results/投稿推荐与选刊策略.html</code>。<b>统计三件套已补算完毕</b>（AUC bootstrap 95% CI、Moran's I 999 次置换检验、BH FDR，见第三节）；<b>反卷积救援实验（RCTD + UCASpatial 风格熵权 WNNLS + 已知比例合成阳性对照）已完成</b>，见第四节。凡属未执行项均标 <span class="todo">拟补</span>，不混作已完成结果。</div>
+<div class="box amber"><b class="tag">待补</b>① <b>PubMed + Europe PMC（含全文）+ OpenAlex 系统查重已完成：0 直接撞车、6 篇近邻需正面引用</b>，详见 <code>results/系统检索查重报告.html</code>（桌面 PDF 同名）；但 <b>Embase（Ovid）与 WoS Core Collection 商业库无机构订阅，未直连</b>，投稿前须用学校账号按 <code>results/Embase_WoS_补检操作包.txt</code> 补跑一次；② <b>可复现代码仓库已推至 GitHub 并在 Zenodo 归档</b>（https://doi.org/10.5281/zenodo.25572553）；③ <b>投稿推荐已完成</b>，首选 CSBJ，详见 <code>results/投稿推荐与选刊策略.html</code>。<b>统计三件套已补算完毕</b>（AUC bootstrap 95% CI、Moran's I 999 次置换检验、BH FDR，见第三节）；<b>反卷积救援实验（RCTD + UCASpatial 风格熵权 WNNLS + 已知比例合成阳性对照）已完成</b>，见第四节。凡属未执行项均标 <span class="todo">拟补</span>，不混作已完成结果。</div>
 
 <h2>一、论文框架</h2>
 
@@ -177,7 +177,7 @@ li{margin:4px 0}
 <p><b>Exploratory T-cell-restricted analysis.</b> In each sample, T-cell-rich bins were initially defined as bins with total UMI ≥50 and TCORE7 score in the top 25% of candidate bins, mirroring the V2 approach; a z-score of CORE6 (excluding ZBTB16) within these bins and a 4×4 aggregation into 32-µm meta-bins were computed, with eight-neighbour Moran's I quantifying spatial clustering.</p>
 <p><b>Primary depth-controlled comparison.</b> To remove the confounding effect of the ~6-fold difference in median UMI depth between P1CRC (147) and P3NAT (23), both samples were restricted to a common total-UMI window of 50–250. Within this window, a strict T-cell bin was defined as ≥2 genes detected among CD3D/CD3E/CD3G/TRAC <i>and</i> ≥2 TCORE7 UMI. For strict T-cell bins, we reported the median total and Tcore UMI, the CORE6 ≥1 and ≥2 UMI detection rates, the core_UMI/Tcore_UMI ratio, the number of bins with core_UMI z &gt; 2, per-gene detection rates for each CORE6 member and ZBTB16, and eight-neighbour Moran's I on core_UMI and its z-score. Between-sample differences in CORE6 detection were tested with a two-sided Fisher exact test.</p>
 <p><b>Depth-matching sensitivity.</b> Three independent depth-control strategies were compared: (1) the common 50–250 UMI window with relative T-rich thresholding on log1p(CP10K) scores; (2) binomial thinning of the deeper P1CRC matrix to the P3NAT median depth (retention probability p = 0.16, random seed 42), followed by T-rich thresholding; and (3) per-gene raw-UMI detection rates in UMI ≥50 T-rich bins. Discordance in effect direction across strategies was treated as evidence of depth-driven artefact rather than biological difference.</p>
-<p>All analyses were implemented in Python 3.13.9 with NumPy 2.3.5, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.9.1, h5py 3.15.1, pyarrow 21.0.0, and Matplotlib 3.10.6; analysis scripts are available at [repository URL].</p>
+<p>All analyses were implemented in Python 3.13.9 with NumPy 2.3.5, pandas 2.3.3, SciPy 1.16.3, scikit-learn 1.9.1, h5py 3.15.1, pyarrow 21.0.0, and Matplotlib 3.10.6; analysis scripts are available at https://github.com/Yao204-116/mait-detectability-spatial-transcriptomics (archived at https://doi.org/10.5281/zenodo.25572553, 10.5281/zenodo.25572553).</p>
 </div>
 <div class="box gray note"><b class="tag">推导 / 防御</b>把"探索性口径"和"主分析口径"分开写，是诚实且投稿友好的写法：前者给出 10.62% vs 4.28% 的初始表象，后者揭示反转，正好构成论文的核心发现，而不是"我们改了阈值才得到阴性"。两种口径的代码与结果表都保留可查。</div>
 </div>
@@ -204,7 +204,7 @@ li{margin:4px 0}
 <div class="method">
 <h3>2.9 Data and code availability</h3>
 <div class="en">
-<p>All datasets analysed in this study are publicly available from the Gene Expression Omnibus under accessions GSE164522, GSE280312, GSE280313, and GSE280315 (SuperSeries GSE280318). Processed result tables and figures are provided as Supplementary Files; analysis scripts are deposited at [repository URL / DOI]. No ethical approval was required because only de-identified public data were analysed.</p>
+<p>All datasets analysed in this study are publicly available from the Gene Expression Omnibus under accessions GSE164522, GSE280312, GSE280313, and GSE280315 (SuperSeries GSE280318). Processed result tables and figures are provided as Supplementary Files; analysis scripts are deposited at <a href="https://doi.org/10.5281/zenodo.25572553">https://github.com/Yao204-116/mait-detectability-spatial-transcriptomics (archived at https://doi.org/10.5281/zenodo.25572553, 10.5281/zenodo.25572553)</a>. No ethical approval was required because only de-identified public data were analysed.</p>
 </div>
 </div>
 

@@ -91,7 +91,7 @@ $MAIT_PY scripts/python/abstracts.py
 1. **不得主张 MAIT 在 CRC 肿瘤内/边界有特定空间生态位**：V2 与 HD 双阴性，且描述性结论已被既有文献占满。
 2. **绝对反卷积比例不可解释为全组织真实占比**：参考矩阵仅含免疫细胞，缺上皮/间质；UCASP 风格 ~17% 是背景错配，RCTD 1.7%–5.2% 仅作相对比较与假阳性诊断。
 3. **系统检索仅直连 PubMed / Europe PMC 全文 / OpenAlex**：Embase（Ovid）与 WoS Core Collection 商业库无机构订阅，投稿前须用学校账号按 `docs/系统检索查重报告.html` 第五节补跑；另见 `docs/投稿推荐与选刊策略.html`。
-4. **代码仓库 DOI 尚未注册**：如需 Zenodo 归档，在补跑商业库检索后打 tag 并生成 DOI，再写入稿件 Data Availability。
+4. **代码仓库已归档**：https://doi.org/10.5281/zenodo.25572553；Data/Code Availability 见 `docs/Data_Code_Availability.md`。
 
 ## 8. License
 

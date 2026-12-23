@@ -50,10 +50,12 @@ def main():
         "No ethical approval was required because only de-identified public data were analysed."
     ) % repo_ref
 
-    # 1. Methods draft + framework HTML: replace the exact placeholder
+    # 1. Methods draft + framework HTML: replace both placeholder variants
     sub_file("docs/Methods_draft.md", "[repository URL / DOI]", repo_ref)
+    sub_file("docs/Methods_draft.md", "[repository URL]", repo_ref)
     sub_file("docs/TCR_anchored_论文框架与方法学.html", "[repository URL / DOI]",
              '<a href="%s">%s</a>' % (doi_url, repo_ref))
+    sub_file("docs/TCR_anchored_论文框架与方法学.html", "[repository URL]", repo_ref)
 
     # 2. README: flip the "DOI not registered" bullet
     sub_file("README.md",
@@ -71,7 +73,7 @@ def main():
     # 4. Submission recommendation doc: flip last box
     p = os.path.join(REPO, "docs", "投稿推荐与选刊策略.html")
     s = open(p, encoding="utf-8").read()
-    s = s.replace("② 把可复现代码仓库（已整理于 <code>MAIT_detectability_repo/</code>，61 文件含 SHA256 清单）推到 GitHub 并打 tag 生成 Zenodo DOI，再写入 Data/Code Availability。",
+    s = s.replace("② 把可复现代码仓库（已整理于 <code>MAIT_detectability_repo/</code>，72 文件含 SHA256 清单，tag <code>v1.0.0</code>）推到 GitHub 并生成 Zenodo DOI，再写入 Data/Code Availability。",
                   "② 代码仓库已推 GitHub 并生成 Zenodo DOI：<code>%s</code>（Data/Code Availability 已填）。" % doi)
     open(p, "w", encoding="utf-8").write(s)
 

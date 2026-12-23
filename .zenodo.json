@@ -19,12 +19,5 @@
       "affiliation": "Department of Pathology / Colorectal Research, China"
     }
   ],
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/REPLACE_OWNER/mait-detectability-spatial-transcriptomics",
-      "relation": "isSupplementTo",
-      "scheme": "url"
-    }
-  ],
-  "notes": "Zenodo metadata template. If using Zenodo's GitHub integration, edit creators/affiliation and title on the Zenodo deposition web form before publishing."
+  "notes": "Zenodo metadata template. The GitHub URL and creator affiliation are filled at publication time by scripts/python/publish_repo.py or on the Zenodo deposition web form before publishing."
 }

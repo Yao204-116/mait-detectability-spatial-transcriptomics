@@ -1,6 +1,6 @@
 # GitHub + Zenodo 发布操作手册（仓库已就绪，待授权凭证）
 
-本地已完成：`git init`、70 文件提交、SHA256 `MANIFEST.tsv` 全匹配、LF 行尾统一、`.gitattributes`、`.gitignore`、`.zenodo.json`、`CITATION.cff`、tag `v1.0.0`、全部路径脱敏、Python/R 语法校验通过。
+本地已完成：`git init`、72 文件提交、SHA256 `MANIFEST.tsv` 全匹配、LF 行尾统一、`.gitattributes`、`.gitignore`、`.zenodo.json`、`CITATION.cff`、tag `v1.0.0`、全部路径脱敏、Python/R 语法校验通过。
 **唯一缺的是账号凭证**（本机无 `gh`、无 SSH key、无 token）。
 
 ## 方案 A：全自动推 GitHub + 生成 Zenodo DOI（推荐，需两个 token）
@@ -14,13 +14,15 @@
    - https://zenodo.org/account/settings/applications/tokens/new
    - scope 勾 `deposit:write`（不需要 `deposit:read` 以外的额外权限）
 
-3. **不要贴进聊天窗口**，写到本地文件（工作区根，不在 git 仓库内）：
-   `C:/Users/14003/WorkBuddy/2026-12-22-19-05-06/.publish_tokens.env`
+3. **不要贴进聊天窗口**。在仓库根目录打开 PowerShell，执行下面三行（把两个占位换成刚复制的 token 字符串）；文件会写到与 `MAIT_detectability_repo/` 同级的工作区根目录，不会被 git 跟踪：
+   ```powershell
+   cd ..
+   @'
+   GITHUB_TOKEN=<粘贴 GitHub PAT>
+   ZENODO_TOKEN=<粘贴 Zenodo token>
+   '@ | Set-Content -Encoding utf8 .publish_tokens.env
    ```
-   GITHUB_TOKEN=ghp_xxxx
-   ZENODO_TOKEN=xxxx
-   ```
-   然后告诉助手"token 文件已写好"，由助手执行并运行完立即删除该文件。
+   然后回助手一句「token 已写好」，由助手执行并运行完立即删除该文件。
 
    或自己直接执行：
    ```bash
@@ -50,5 +52,6 @@
 ## 注意（对外公开前自查）
 
 - 仓库内**不含 GEO 原始数据**；`data_index/GEO_INPUTS.tsv` 列出复现所需文件。
-- 已完成路径脱敏：全仓库无 `C:/Users/14003/...` 或 WorkBuddy 会话路径。
+- 已完成路径脱敏：全仓库无本机绝对路径或 WorkBuddy 会话路径。
 - README 第 7 节与框架 HTML 仍如实标注：Embase/WoS 商业库检索需学校账号补跑。
+- **署名待补**：`.zenodo.json` 与 `CITATION.cff` 目前作者只写 `Yao`，正式归档前请补真实姓名与单位（Zenodo 的 deposition 网页表单也可现场改）。
